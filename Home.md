@@ -1,1 +1,2 @@
-Welcome to the core wiki!
+[Getting Started](https://github.com/KitchenPC/core/wiki/Getting-Started)
+
