@@ -53,7 +53,7 @@ Writing a general purpose SQL adapter has its drawbacks.  Since different RDMS p
 
 Creating an instance of DBContext is slightly more complex, since we have to configure the context and the adapter.  We can do the whole thing fluently as well:
 
-```
+```c#
 // Context connected to local database
 var dbConfig = Configuration<DBContext>.Build
    .Context(DBContext.Configure
@@ -89,7 +89,7 @@ For the most part, interacting with KitchenPC is done fluently using one of the 
 ####Recipes
 context.Recipes allows you to interact with recipes into the database.  For example, if you wanted to load the sample Weeknight Cheese Quiche recipe, as well as Berry-Good Mousse, you’d use:
 
-```
+```c#
 var context = KPCContext.Current;
 var recipes = context.Recipes
    .Load(Recipe.FromId(new Guid("ee371336-c183-448d-889c-d6b1f767bf59"))) // Weeknight Cheese Quiche
@@ -110,7 +110,7 @@ It’s important to keep in mind absolutely nothing is done *until* that .List m
 Menus
 Now, suppose we wanted to create a menu for the current user.  The Menus action lets us manipulate menus.  For example, if we wanted to add our quiche recipe to a new menu called My New Menu, we’d simply do:
 
-```
+```c#
 var result = context.Menus
    .Create
    .WithTitle("My New Menu")
@@ -121,7 +121,7 @@ The Create action creates a new menu. We then set a title, and add a recipe. Add
 
 Oops, we forgot to add our Mousse recipe as well! Well, let’s update the menu!
 
-```
+```c#
 context.Menus
    .Update(Menu.FromId(result.NewMenuId.Value))
    .Add(Recipe.FromId(new Guid("e6ab278f-5f4d-4249-ab7d-8f66af044265"))) // Berry-Good Mousse
@@ -137,7 +137,7 @@ Shopping Lists are a fun one. It really ties together a lot of the raw power beh
 
 KitchenPC can track multiple shopping lists for a single user, but all users have a default shopping list which can be referred to using ShoppingList.Default. Let’s add a bunch of items to our default shopping list!
 
-```
+```c#
 context.ShoppingLists
    .Update(ShoppingList.Default)
    .AddItems(a => a
@@ -155,7 +155,7 @@ This method will return a fully normalized ShoppingList object, which will allow
 
 Let’s update two imaginary items in our list:
 
-```
+```c#
 context.ShoppingLists
    .Update(ShoppingList.Default)
    .UpdateItem(ShoppingListItem.FromId("d7506487-83e3-4893-ade9-aa6e685810fe"), u => u
@@ -174,7 +174,7 @@ Remember the queue? Well, it’s back. The queue provides the user with a way to
 
 Adding recipes to the queue is easy:
 
-```
+```c#
 context.Queue
    .Enqueue
    .Recipe(Recipe.FromId(new Guid("ee371336-c183-448d-889c-d6b1f767bf59"))) // Weeknight Cheese Quiche
@@ -184,7 +184,7 @@ context.Queue
 
 As is removing a recipe:
 
-```
+```c#
 context.Queue
    .Dequeue
    .Recipe(Recipe.FromId(new Guid("e6ab278f-5f4d-4249-ab7d-8f66af044265"))) // Berry-Good Mousse
@@ -192,7 +192,7 @@ context.Queue
    ```
 Bye-bye Mousse. Want to clear the entire queue?
 
-```
+```c#
 context.Queue
    .Dequeue
    .All
@@ -206,7 +206,7 @@ Ah, the modeler. Also known as What Can I Make?. I like the feature, though it n
 
 The modeler is extremely complicated, so I hope to devote future blog posts to it. However, it runs under the context of a modeling session. A modeling session describes the goals of the user; for example, what ingredients they have, what they don’t like, what recipes not to repeat, etc. You can also use the modeler under an anonymous context, which means We don’t know anything about this user:
 
-```
+```c#
 var results = context.Modeler
    .WithAnonymous
    .NumRecipes(5)
@@ -214,7 +214,7 @@ var results = context.Modeler
    ```
 This just means give me five recipes. The results will contain a list of recipe IDs and a score indicating how efficient the set is. You can set the .Scale property if you want to control if sets should be more efficient or higher rated. You can also compile the results, which means load in the full recipe briefs and create a normalized ingredient set containing all the ingredients and amount you would need to create those recipes. This is how I was able to draw real time shopping lists on my web site.
 
-```
+```c#
 var results = context.Modeler
    .WithAnonymous
    .NumRecipes(5)
@@ -224,7 +224,7 @@ This returns a CompiledModel object, which has recipe and aggregation data. I’
 
 Now, instead of using WithAnonymous, you can also use WithProfile. WithProfile takes an IUserProfile implementation which tells the modeler about your user. On my website, I had an implementation that loaded their favorite tags, their blacklist, their pantry, all that stuff. You could, of course, implement this yourself based on your needs. However, you can also build your own profile fluently.
 
-```
+```c#
 var bananas = context.ParseIngredientUsage("12 bananas");
 var carrots = context.ParseIngredientUsage("carrots");
  
