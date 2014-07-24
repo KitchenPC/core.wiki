@@ -18,7 +18,7 @@ A StaticContext is, by far, the easiest way to get started with KitchenPC.  This
 
 So, how do you go about creating a StaticContext?  Well, let’s jump into some code!  Finally!
 
-```
+```c-sharp
 // Context connected to local data store
 var staticConfig = Configuration<StaticContext>.Build
    .Context(StaticContext.Configure
