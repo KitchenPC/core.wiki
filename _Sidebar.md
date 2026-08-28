@@ -26,4 +26,5 @@
 
 - [API quick reference](API-Quick-Reference)
 - [Build and contribute](Build-Test-and-Contribute)
+- [Upgrade to 2.0](Upgrading-to-2.0)
 - [Samples](https://github.com/KitchenPC/Samples)

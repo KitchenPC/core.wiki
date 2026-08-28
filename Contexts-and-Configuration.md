@@ -17,8 +17,8 @@ The directory must contain `KPCData.xml`, or `KPCData.gz` when `.CompressedStore
 ## DBContext
 
 ```bash
-dotnet add package KitchenPC.Core --version 1.1.0
-dotnet add package KitchenPC.DB --version 1.1.0
+dotnet add package KitchenPC.Core --version 2.0.0
+dotnet add package KitchenPC.DB --version 2.0.0
 ```
 
 ```csharp
@@ -56,6 +56,22 @@ var context = configuration.InitializeContext();
 ```
 
 ASP.NET Core's `AddKPCContext` consumes this wrapper.
+
+## Logging
+
+Both context builders accept the standard `Microsoft.Extensions.Logging.ILoggerFactory`. Logging is
+optional and is disabled by default:
+
+```csharp
+var context = DBContext.Configure
+   .Logging(loggerFactory)
+   .Adapter(/* adapter builder */)
+   .Identity(() => AuthIdentity.Anonymous)
+   .Create();
+```
+
+The logger factory is also used by database import/export, NLP tracing, and the recipe modeler. See
+[Logging and diagnostics](Logging-and-Diagnostics) for configuration examples and categories.
 
 ## Lifetime rules
 

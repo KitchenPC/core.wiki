@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- .NET 10 SDK
+- .NET 8 and .NET 10 SDKs
 - Git
 - PostgreSQL only for manual database integration work; the normal unit-test suite does not require it
 
@@ -17,7 +17,9 @@ dotnet test src/UnitTests/UnitTests.csproj \
   --configuration Release --no-build --no-restore
 ```
 
-The solution builds `KitchenPC.Core`, `KitchenPC.DB`, and unit tests. Pull requests and pushes run the build/test workflow and create prerelease packages for validation.
+The solution builds `KitchenPC.Core`, `KitchenPC.DB`, `KitchenPC.Core.AspNetCore`, and unit tests.
+Pull requests and pushes run the build/test workflow, audit the complete NuGet dependency graph, and
+create matching prerelease packages for validation.
 
 ## Run end-to-end samples
 
@@ -42,11 +44,13 @@ The Samples README contains the current SDK, Node.js, Docker, and command detail
 
 ## Releases
 
-Version tags publish matching `KitchenPC.Core` and `KitchenPC.DB` packages. NuGet versions are immutable, so every release needs a new version:
+Version tags publish matching `KitchenPC.Core`, `KitchenPC.DB`, and `KitchenPC.Core.AspNetCore`
+packages. NuGet versions are immutable, so every release needs a new version:
 
 ```bash
-git tag -a v1.1.0 -m "KitchenPC 1.1.0"
-git push origin v1.1.0
+git tag -a v2.0.0 -m "KitchenPC 2.0.0"
+git push origin v2.0.0
 ```
 
-Maintainers should confirm CI, package contents, symbols, README links, and both packages on NuGet before announcing a release.
+Maintainers should confirm CI, package contents, symbols, README links, dependency versions, and all
+three packages on NuGet before announcing a release.

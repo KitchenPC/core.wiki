@@ -2,6 +2,17 @@
 
 KitchenPC provides an `IServiceCollection` extension that initializes one root context and exposes identity-specific scoped contexts.
 
+Install the integration package in addition to the engine and persistence packages:
+
+```bash
+dotnet add package KitchenPC.Core --version 2.0.0
+dotnet add package KitchenPC.DB --version 2.0.0
+dotnet add package KitchenPC.Core.AspNetCore --version 2.0.0
+```
+
+Keeping this integration separate means console applications, workers, and desktop tools do not
+acquire an ASP.NET Core framework dependency.
+
 ## Register DBContext
 
 ```csharp

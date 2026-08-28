@@ -31,7 +31,7 @@ This is a map to the main public entry points, not a replacement for IntelliSens
 | `KitchenPC.Core.Modeler` | profiles, pantry, sessions and model output |
 | `KitchenPC.Core.NLP` | parser results, grammar, synonyms and tracing |
 | `KitchenPC.Core.Provisioning` | snapshot DTOs and source/target contracts |
-| `KitchenPC.Core.Middleware` | ASP.NET Core service registration |
+| `KitchenPC.Core.Middleware` | ASP.NET Core service registration (shipped by `KitchenPC.Core.AspNetCore`) |
 | `KitchenPC.DB` | NHibernate adapter and `NHSearch` |
 
 ## DB capability requirements

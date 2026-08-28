@@ -29,7 +29,8 @@ The engine contains domain and fluent APIs; it does not prescribe a user interfa
 
 - [`KitchenPC.Core`](https://www.nuget.org/packages/KitchenPC.Core) contains contexts, domain models, NLP, aggregation, categorization, the recipe modeler, and fluent APIs.
 - [`KitchenPC.DB`](https://www.nuget.org/packages/KitchenPC.DB) adds the NHibernate persistence adapter and built-in relational recipe search.
-- Both target .NET Standard 2.0. The maintained samples target .NET 10.
+- [`KitchenPC.Core.AspNetCore`](https://www.nuget.org/packages/KitchenPC.Core.AspNetCore) adds ASP.NET Core dependency-injection and request-identity integration without imposing a web-framework dependency on other applications.
+- All three packages target .NET 8 and .NET 10. The maintained samples target .NET 10.
 - The project uses the [MIT License](https://github.com/KitchenPC/core/blob/main/LICENSE).
 
 This Wiki documents the current public API. The older KitchenPC blog articles are useful historical context, but their initialization, package, and framework details predate current releases.
@@ -40,6 +41,7 @@ This Wiki documents the current public API. The older KitchenPC blog articles ar
 - [API quick reference](API-Quick-Reference)
 - [Troubleshooting](Troubleshooting)
 - [Build, test, and contribute](Build-Test-and-Contribute)
+- [Upgrade to KitchenPC 2.0](Upgrading-to-2.0)
 - [Core repository](https://github.com/KitchenPC/core)
 - [Samples repository](https://github.com/KitchenPC/Samples)
 - [KitchenPC website](https://www.kitchenpc.com/)

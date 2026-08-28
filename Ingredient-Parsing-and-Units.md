@@ -62,4 +62,6 @@ The sample snapshot includes enough metadata to demonstrate common entries, but 
 
 ## Tracing a parse
 
-For detailed decisions, set an `ITracer` with `NlpTracer.SetTracer`. The built-in `DefaultTracer` writes to log4net. Tracing is intentionally verbose; enable it temporarily around development or diagnostics. See [Logging and diagnostics](Logging-and-Diagnostics).
+For detailed decisions, set an `ITracer` with `NlpTracer.SetTracer`. The built-in `DefaultTracer`
+writes through `Microsoft.Extensions.Logging`. Tracing is intentionally verbose; enable it
+temporarily around development or diagnostics. See [Logging and diagnostics](Logging-and-Diagnostics).

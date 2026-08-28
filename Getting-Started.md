@@ -19,7 +19,7 @@ That terminal application parses entries such as `12 bananas`, aggregates compat
 ```bash
 dotnet new console --name KitchenPcQuickStart
 cd KitchenPcQuickStart
-dotnet add package KitchenPC.Core --version 1.1.0
+dotnet add package KitchenPC.Core --version 2.0.0
 ```
 
 Copy `SampleData/KPCData.xml` from the [Samples repository](https://github.com/KitchenPC/Samples) and add it to the project output:
